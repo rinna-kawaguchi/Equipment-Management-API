@@ -4,7 +4,7 @@
 
 ## プロジェクト概要
 
-設備点検管理アプリ — 工場の設備点検履歴・期限を管理する Spring Boot REST API。`frontend/` に React/TypeScript フロントエンドが含まれています。
+設備点検管理アプリ — 工場の設備点検履歴・期限を管理する Spring Boot REST API。`frontend/` に React/TypeScript フロントエンド（Vite + npm、Node 24）が含まれています。
 
 点検計画や期限については、check_plan_and_history.mdを参照。
 
@@ -30,7 +30,7 @@
 
 **作業手順**
 - 作業は main から切った作業ブランチで行う
-- 作業完了前に `./gradlew checkstyleMain` と関連テストを実行し、結果を報告する
+- 作業完了前に `./gradlew checkstyleMain` と関連テストを実行し、結果を報告する（フロントエンドを変更した場合は `frontend/` で `npm run lint` と `npm run build`）
 - Java 17 が必要（新しい JDK では起動不可）
 - Python で外部パッケージが必要な場合は venv で隔離し、システムの Python にインストールしない
 
@@ -89,8 +89,8 @@ docker compose up -d
 # 2. Spring Boot 起動（ローカルプロファイル）
 ./gradlew bootRun
 
-# 3. フロントエンド起動（別ターミナルで実行）
-cd frontend && yarn start
+# 3. フロントエンド起動（別ターミナルで実行。Node 24 が必要: `nvm use`）
+cd frontend && npm install && npm run dev
 ```
 
 ### その他のコマンド
@@ -110,11 +110,17 @@ cd frontend && yarn start
 
 # ビルド
 ./gradlew build
+
+# フロントエンド（frontend/ で実行）
+npm run lint    # ESLint
+npm run build   # 型チェック + 本番ビルド（dist/ に出力）
 ```
 
 ## コードスタイル
 
 Checkstyle で Google Java Style Guide を適用（行の最大文字数: 100）。PR 提出前に `./gradlew checkstyleMain` を実行してください。CI でも自動実行され、違反は reviewdog で報告されます。
+
+フロントエンドは ESLint（`frontend/eslint.config.js`）を適用。Vite の開発サーバーは Lint を実行しないため、フロントエンドを変更した PR の提出前に `npm run lint` と `npm run build` を実行してください。
 
 ## CI
 
