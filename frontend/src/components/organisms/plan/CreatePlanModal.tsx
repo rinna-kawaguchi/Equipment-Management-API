@@ -29,7 +29,7 @@ export const CreatePlanModal: FC<Props> = memo((props) => {
 
   // Spring BootのAPIを叩いて、前段で入力した内容で指定した設備IDの点検計画を登録し、登録後の点検計画を取得して反映する。
   const onClickCreatePlan = async () => {
-    let res = await instance.post(`/equipments/${id}/plans`,
+    const res = await instance.post(`/equipments/${id}/plans`,
       { "checkType": createCheckType, "period": createPeriod, "deadline": createDeadline })
       .catch(() => showMessage({
         title: "点検計画の追加に失敗しました。入力に誤りがあります。", status: "error"

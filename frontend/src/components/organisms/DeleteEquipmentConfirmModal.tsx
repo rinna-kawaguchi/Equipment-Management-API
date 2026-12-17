@@ -19,7 +19,7 @@ export const DeleteEquipmentConfirmModal = memo((props: Props) => {
 
   // Spring BootのAPIを叩いて指定した設備IDの設備情報、点検計画、点検履歴を削除する。その後設備検索画面に遷移する。
   const deleteEquipmentExec = async () => {
-    let res = await instance.delete(`/equipments/${id}/plans`)
+    const res = await instance.delete(`/equipments/${id}/plans`)
       .then(() => instance.delete(`/equipments/${id}/histories`))
       .then(() => instance.delete(`/equipments/${id}`))
       .catch(() => showMessage({

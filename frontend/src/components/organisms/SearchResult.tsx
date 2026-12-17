@@ -1,5 +1,5 @@
 import { memo, useCallback } from "react";
-import { Divider, Heading, Table, TableContainer, Tbody, Td, Th, Thead, Tr } from "@chakra-ui/react";
+import { Table, TableContainer, Tbody, Td, Th, Thead, Tr } from "@chakra-ui/react";
 import { Link } from "react-router-dom";
 
 import { Equipment } from "../../types/Equipment";
@@ -13,9 +13,9 @@ export const SearchResult = memo((props: Props) => {
 
   // １ヶ月後の日付をyyyy-mm-dd形式に変換する
   const formatOneMonthAhead = useCallback((dt: Date) => {
-    var y = dt.getFullYear();
-    var m = ('00' + (dt.getMonth() + 2)).slice(-2);
-    var d = ('00' + dt.getDate()).slice(-2);
+    const y = dt.getFullYear();
+    const m = ('00' + (dt.getMonth() + 2)).slice(-2);
+    const d = ('00' + dt.getDate()).slice(-2);
     return (y + '-' + m + '-' + d);
   }, []);
 

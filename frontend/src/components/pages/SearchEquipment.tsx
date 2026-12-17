@@ -1,5 +1,4 @@
 import { Box, Divider, Heading } from "@chakra-ui/react";
-import axios from "axios";
 import { memo, useCallback, useEffect, useState } from "react";
 import { BaseButton } from "../atoms/BaseButton";
 import { SearchInput } from "../molecules/SearchInput";
