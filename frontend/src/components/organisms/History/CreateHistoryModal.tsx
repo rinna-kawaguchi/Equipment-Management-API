@@ -29,7 +29,7 @@ export const CreateHistoryModal: FC<Props> = memo((props) => {
 
   // Spring BootのAPIを叩いて、前段で入力した内容で指定した設備IDの点検履歴を登録し、登録後の点検履歴を取得して反映する。
   const onClickCreateHistory = async () => {
-    let res = await instance.post(`/equipments/${id}/histories`,
+    const res = await instance.post(`/equipments/${id}/histories`,
       {
         "implementationDate": createImplementationDate, "checkType": createCheckType,
         "result": createResult

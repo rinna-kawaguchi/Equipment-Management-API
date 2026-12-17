@@ -20,7 +20,7 @@ export const DeletePlanConfirmModal = memo((props: Props) => {
 
   // Spring BootのAPIを叩いて指定したIDの点検計画を削除する
   const onClickDeletePlanExec = useCallback(async () => {
-    let res = await instance.delete(`/plans/${selectedPlan?.checkPlanId}`)
+    const res = await instance.delete(`/plans/${selectedPlan?.checkPlanId}`)
       .catch(() => showMessage({ title: "点検計画の削除に失敗しました。", status: "error" }));
     if (res) {
       const response: string = res.data.message;

@@ -74,7 +74,7 @@
 <img src="img/infrastructure-diagram.png" width="75%"/>
 
 ## ローカルでのアプリケーション起動方法
-- Git, Java, Node.Js, Dockerをインストールする。
+- Git, Java, Node.js（v24 以上）, Dockerをインストールする。
 - リポジトリをgit cloneする。  
   `git clone https://github.com/rinna-kawaguchi/Equipment-Management-API.git`  
 
@@ -87,10 +87,9 @@
   `cd frontend/`  
 - 依存関係をインストールし、Reactのアプリケーションを起動する。  
   `npm install`  
-  `npm start`  
-  （yarnがインストールされている場合は下記コマンドでも可）   
-  `yarn`  
-  `yarn start`
+  `npm run dev`
+- フロントエンドの静的解析（ESLint）は frontend ディレクトリで下記コマンドを実行する。  
+  `npm run lint`
 
 ## 自動テスト
 以下のテストコードを実装。

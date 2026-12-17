@@ -38,7 +38,7 @@ export const UpdateHistoryModal: FC<Props> = memo((props) => {
 
   // Spring BootのAPIを叩いて、前段で入力した内容で指定したIDの点検履歴を更新し、更新後の点検履歴を取得して反映する
   const onClickUpdateHistory = useCallback(async () => {
-    let res =
+    const res =
       await instance.patch(`/histories/${selectedHistory?.checkHistoryId}`,
         {
           "implementationDate": updateImplementationDate, "checkType": updateCheckType,

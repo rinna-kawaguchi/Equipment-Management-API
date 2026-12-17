@@ -20,7 +20,7 @@ export const DeleteHistoryConfirmModal = memo((props: Props) => {
 
   // Spring BootのAPIを叩いて指定したIDの点検履歴を削除する
   const deleteHistoryExec = useCallback(async () => {
-    let res = await instance.delete(`/histories/${selectedHistory?.checkHistoryId}`)
+    const res = await instance.delete(`/histories/${selectedHistory?.checkHistoryId}`)
       .catch(() => showMessage({ title: "点検履歴の削除に失敗しました。", status: "error" }));
     if (res) {
       const response: string = res.data.message;

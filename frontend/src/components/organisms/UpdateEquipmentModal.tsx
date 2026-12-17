@@ -37,7 +37,7 @@ export const UpdateEquipmentModal: FC<Props> = memo((props) => {
 
   // Spring BootのAPIを叩いて、前段で入力した内容で指定した設備IDの設備情報を更新し、更新後の設備情報を取得して反映する
   const onClickUpdate = async () => {
-    let res = await instance.patch(`/equipments/${id}`,
+    const res = await instance.patch(`/equipments/${id}`,
       { "name": updateName, "number": updateNumber, "location": updateLocation })
       .catch(() => showMessage({
         title: "設備情報の修正に失敗しました。入力に誤りがあります。", status: "error"

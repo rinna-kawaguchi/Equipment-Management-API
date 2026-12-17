@@ -28,7 +28,7 @@ export const CreateEquipment = memo(() => {
 
   // Spring BootのAPIを叩いて、前段で入力した内容で設備情報を登録する。その後、登録した設備の詳細画面に遷移する。
   const onClickCreateEquipment = async () => {
-    let res = await instance.post("/equipments",
+    const res = await instance.post("/equipments",
       { "name": newName, "number": newNumber, "location": newLocation })
       .catch(() => showMessage({
         title: "設備の登録に失敗しました。入力に誤りがあります。", status: "error"

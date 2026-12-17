@@ -9,7 +9,6 @@
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)",
-      "Bash(yarn test *)",
       "Bash(gh pr view *)",
       "Bash(gh pr diff *)"
     ],
@@ -100,7 +99,6 @@
         "repo.maven.apache.org",
         "plugins.gradle.org",
         "services.gradle.org",
-        "registry.yarnpkg.com",
         "registry.npmjs.org"
       ]
     },
