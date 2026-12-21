@@ -1,6 +1,6 @@
 import { memo, useCallback } from "react";
 import { Table, TableContainer, Tbody, Td, Th, Thead, Tr } from "@chakra-ui/react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 import { Equipment } from "../../types/Equipment";
 

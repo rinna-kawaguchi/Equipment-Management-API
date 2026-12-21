@@ -1,5 +1,5 @@
 import { HStack, Heading } from "@chakra-ui/react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 export const Header = () => {
 

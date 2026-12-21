@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router';
 import { SearchEquipment } from '../components/pages/SearchEquipment';
 import { CreateEquipment } from '../components/pages/CreateEquipment';
 import { EquipmentDetail } from '../components/pages/EquipmentDetail';

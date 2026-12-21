@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { memo, useCallback } from "react";
 
 import { Plan } from "../../../types/Plan";

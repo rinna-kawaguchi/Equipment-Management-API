@@ -1,6 +1,6 @@
 import { FC, memo, useCallback, useEffect, useState } from "react";
 import { Box, Divider, HStack, Heading, useBoolean } from "@chakra-ui/react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 
 import { BaseButton } from "../atoms/BaseButton";
 import { EquipmentInformation } from "../molecules/EquipmentInformation";

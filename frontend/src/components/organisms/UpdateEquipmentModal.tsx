@@ -1,6 +1,6 @@
 import { ChangeEvent, FC, memo, useEffect, useState } from "react";
 import { FormControl, FormLabel, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Stack, Text } from "@chakra-ui/react";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 
 import { Equipment } from "../../types/Equipment";
 import { BaseButton } from "../atoms/BaseButton";
