@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 
 import { ConfirmModal } from "../atoms/ConfirmModal";
 import { useMessage } from "../../hooks/useMessage";
