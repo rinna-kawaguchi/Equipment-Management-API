@@ -20,6 +20,7 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+          cache: 'gradle'
 
       # Dependabot の PR では GITHUB_TOKEN が読み取り専用になり reviewdog が結果を書き込めないため実行しない
       # （Dependabot は Java コードを変更しないため Checkstyle 不要）
