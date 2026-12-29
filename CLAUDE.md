@@ -38,6 +38,7 @@
   - 仕様の判断が必要なもの、影響範囲が広いもの、作業範囲外のものなど対応に迷う指摘は、反映前にユーザーに判断を仰ぐ
 - Java 17 が必要（新しい JDK では起動不可）
 - Python で外部パッケージが必要な場合は venv で隔離し、システムの Python にインストールしない
+- Claude が作成する PR 本文・Issue 本文の末尾には `🤖 Generated with [Claude Code](https://claude.com/claude-code)` を入れる
 
 ## アーキテクチャ
 
