@@ -131,4 +131,8 @@ Checkstyle で Google Java Style Guide を適用（行の最大文字数: 100）
 ## CI
 
 GitHub Actions (`.github/workflows/ci.yml`) が main へのプッシュと PR で実行されます。
-フロー: Checkstyle → Docker DB 起動 → テスト → レポート公開 → Discord 通知
+- `build` ジョブ: Checkstyle → Docker DB 起動 → テスト → レポート公開 → Discord 通知（Dependabot の PR では Checkstyle と Discord 通知をスキップ）
+- `frontend` ジョブ: `npm ci` → `npm run lint` → `npm run build`
+- `build` ジョブが依存取得時の 429（Too Many Requests）で失敗した場合はコード起因ではないため、失敗したジョブを再実行する
+
+依存の更新は Dependabot（`.github/dependabot.yml`）で管理する。React 18・Chakra UI v2・react-router 7・TypeScript 6.0 などは意図的に据え置いており ignore に設定済み（上げる時は ignore を外す）。Spring Boot を含む Gradle の更新 PR は、CI が通っても bootRun と画面確認をしてからマージする
