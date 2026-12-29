@@ -36,6 +36,7 @@
   - 反映したら再度 `/code-review high` を実行し、対応が必要な指摘が出なくなるまで繰り返す。修正とレビューを 3 回繰り返しても対応が必要な指摘が残る場合は、それ以上修正せずユーザーに判断を仰ぐ
   - 反映しなかった指摘は理由とあわせてユーザーに報告する
   - 仕様の判断が必要なもの、影響範囲が広いもの、作業範囲外のものなど対応に迷う指摘は、反映前にユーザーに判断を仰ぐ
+- ユーザーから PR のマージを伝えられたら（作業完了時）、`/claude-md-management:revise-claude-md` を実行し、作業で得た知見を CLAUDE.md に反映するか提案する（反映する場合は最新の main から新しい作業ブランチを切り、PR を作成する）
 - Java 17 が必要（新しい JDK では起動不可）
 - Python で外部パッケージが必要な場合は venv で隔離し、システムの Python にインストールしない
 - Claude が作成する PR 本文・Issue 本文の末尾には `🤖 Generated with [Claude Code](https://claude.com/claude-code)` を入れる
@@ -131,4 +132,8 @@ Checkstyle で Google Java Style Guide を適用（行の最大文字数: 100）
 ## CI
 
 GitHub Actions (`.github/workflows/ci.yml`) が main へのプッシュと PR で実行されます。
-フロー: Checkstyle → Docker DB 起動 → テスト → レポート公開 → Discord 通知
+- `build` ジョブ: Checkstyle → Docker DB 起動 → テスト → レポート公開 → Discord 通知（Dependabot の PR では Checkstyle と Discord 通知をスキップ）
+- `frontend` ジョブ: `npm ci` → `npm run lint` → `npm run build`
+- `build` ジョブが依存取得時の 429（Too Many Requests）で失敗した場合はコード起因ではないため、失敗したジョブを再実行する
+
+依存の更新は Dependabot（`.github/dependabot.yml`）で管理する。React 18・Chakra UI v2・react-router 7・TypeScript 6.0 などは意図的に据え置いており ignore に設定済み（上げる時は ignore を外す）。Spring Boot を含む Gradle の更新 PR は、CI が通っても bootRun と画面確認をしてからマージする
